@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///Users/ted/Downloads/connections-game-main/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <link rel="icon" href="file:///Users/ted/Downloads/connections-game-main/favicon.svg" type="image/svg+xml">
+    <title>Connections — Make a puzzle</title>
+    <link rel="stylesheet" href="./Connections — Make a puzzle_files/styles.css">
+    <script src="./Connections — Make a puzzle_files/app.js" defer=""></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="wordmark" href="file:///Users/ted/Downloads/connections-game-main/" aria-label="Connections home">connections</a>
+        <span class="header-note">A game of finding common threads</span>
+      </header>
+
+      <section id="setup-screen" class="screen" hidden="">
+        <div class="intro">
+          <p class="eyebrow">YOUR PUZZLE, YOUR RULES</p>
+          <h1>Make the connections.</h1>
+          <p class="intro-copy">Create five categories with five prompts each. Players will sort the mixed-up prompts into groups of five.</p>
+        </div>
+
+        <form id="puzzle-form" novalidate="">
+          <div id="category-editor" class="category-editor">
+    <section class="category-card" aria-labelledby="category-heading-0">
+      <div class="category-card-header">
+        <span class="category-number" aria-hidden="true">1</span>
+        <h2 id="category-heading-0">Category 1</h2>
+      </div>
+      <label class="field-label" for="category-title-0">Category name</label>
+      <input class="category-title" id="category-title-0" maxlength="50" placeholder="e.g. Things that are cold" required="">
+      <label class="field-label" for="category-prompts-0">Five prompts</label>
+      <textarea class="category-prompts" id="category-prompts-0" maxlength="500" placeholder="One prompt per line" required=""></textarea>
+    </section>
+  
+    <section class="category-card" aria-labelledby="category-heading-1">
+      <div class="category-card-header">
+        <span class="category-number" aria-hidden="true">2</span>
+        <h2 id="category-heading-1">Category 2</h2>
+      </div>
+      <label class="field-label" for="category-title-1">Category name</label>
+      <input class="category-title" id="category-title-1" maxlength="50" placeholder="e.g. Things that are cold" required="">
+      <label class="field-label" for="category-prompts-1">Five prompts</label>
+      <textarea class="category-prompts" id="category-prompts-1" maxlength="500" placeholder="One prompt per line" required=""></textarea>
+    </section>
+  
+    <section class="category-card" aria-labelledby="category-heading-2">
+      <div class="category-card-header">
+        <span class="category-number" aria-hidden="true">3</span>
+        <h2 id="category-heading-2">Category 3</h2>
+      </div>
+      <label class="field-label" for="category-title-2">Category name</label>
+      <input class="category-title" id="category-title-2" maxlength="50" placeholder="e.g. Things that are cold" required="">
+      <label class="field-label" for="category-prompts-2">Five prompts</label>
+      <textarea class="category-prompts" id="category-prompts-2" maxlength="500" placeholder="One prompt per line" required=""></textarea>
+    </section>
+  
+    <section class="category-card" aria-labelledby="category-heading-3">
+      <div class="category-card-header">
+        <span class="category-number" aria-hidden="true">4</span>
+        <h2 id="category-heading-3">Category 4</h2>
+      </div>
+      <label class="field-label" for="category-title-3">Category name</label>
+      <input class="category-title" id="category-title-3" maxlength="50" placeholder="e.g. Things that are cold" required="">
+      <label class="field-label" for="category-prompts-3">Five prompts</label>
+      <textarea class="category-prompts" id="category-prompts-3" maxlength="500" placeholder="One prompt per line" required=""></textarea>
+    </section>
+  
+    <section class="category-card" aria-labelledby="category-heading-4">
+      <div class="category-card-header">
+        <span class="category-number" aria-hidden="true">5</span>
+        <h2 id="category-heading-4">Category 5</h2>
+      </div>
+      <label class="field-label" for="category-title-4">Category name</label>
+      <input class="category-title" id="category-title-4" maxlength="50" placeholder="e.g. Things that are cold" required="">
+      <label class="field-label" for="category-prompts-4">Five prompts</label>
+      <textarea class="category-prompts" id="category-prompts-4" maxlength="500" placeholder="One prompt per line" required=""></textarea>
+    </section>
+  </div>
+          <div class="form-footer">
+            <p class="helper-text">Enter one prompt per line. All 25 prompts must be unique.</p>
+            <button class="button button-primary" type="submit">Build my game <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden=""></p>
+        </form>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">FIND THE FIVE</p>
+            <h1>What goes together?</h1>
+          </div>
+          <button id="edit-button" class="button button-quiet" type="button">Edit puzzle</button>
+        </div>
+        <p id="game-instructions" class="game-instructions">Select five prompts that belong together, then submit.</p>
+        <div id="solved-groups" class="solved-groups" aria-live="polite"></div>
+        <div id="tile-grid" class="tile-grid" role="group" aria-label="Puzzle prompts"><button class="tile" type="button" aria-pressed="false">NUDE</button><button class="tile" type="button" aria-pressed="false">SUNGLASSES</button><button class="tile" type="button" aria-pressed="false">PURPLE</button><button class="tile" type="button" aria-pressed="false">LEGS</button><button class="tile" type="button" aria-pressed="false">PEARL NECKLACE</button><button class="tile" type="button" aria-pressed="false">GIRLFRIEND</button><button class="tile" type="button" aria-pressed="false">PLUSH</button><button class="tile" type="button" aria-pressed="false">BENDS</button><button class="tile" type="button" aria-pressed="false">INTERSTATE</button><button class="tile" type="button" aria-pressed="false">CREEP</button><button class="tile" type="button" aria-pressed="false">FIREWORK</button><button class="tile" type="button" aria-pressed="false">VASOLINE</button><button class="tile" type="button" aria-pressed="false">ANDROID</button><button class="tile" type="button" aria-pressed="false">ROAR</button><button class="tile" type="button" aria-pressed="false">POPSICLE</button><button class="tile" type="button" aria-pressed="false">PRISM</button><button class="tile" type="button" aria-pressed="false">SMILE</button><button class="tile" type="button" aria-pressed="false">COMPLICATED</button><button class="tile" type="button" aria-pressed="false">COMPUTER</button><button class="tile" type="button" aria-pressed="false">SK8ER</button><button class="tile" type="button" aria-pressed="false">DARK HORSE</button><button class="tile" type="button" aria-pressed="false">VELCRO</button><button class="tile" type="button" aria-pressed="false">WISH YOU WERE HERE</button><button class="tile" type="button" aria-pressed="false">KARMA</button><button class="tile" type="button" aria-pressed="false">TUSH</button></div>
+        <div class="game-footer">
+          <p id="feedback" class="feedback feedback-success" role="status" aria-live="polite">Beautifully connected — you cleared every category!</p>
+          <div class="game-actions">
+            <span id="selection-count" class="selection-count">0 / 5 selected</span>
+            <button id="submit-button" class="button button-primary" type="button" disabled="">Submit</button>
+          </div>
+        </div>
+        <button id="play-again-button" class="button button-quiet play-again" type="button" hidden="">Play again</button>
+      </section>
+      <footer class="page-footer">Made for curious minds.</footer>
+    </main>
+  
+
+</body></html>
