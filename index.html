@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Connections — Make a puzzle</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./" aria-label="Connections home">connections</a>
+        <span class="header-note">A game of finding common threads</span>
+      </header>
+
+      <section id="setup-screen" class="screen">
+        <div class="intro">
+          <p class="eyebrow">YOUR PUZZLE, YOUR RULES</p>
+          <h1>Make the connections.</h1>
+          <p class="intro-copy">Create five categories with five prompts each. Players will sort the mixed-up prompts into groups of five.</p>
+        </div>
+
+        <form id="puzzle-form" novalidate>
+          <div id="category-editor" class="category-editor"></div>
+          <div class="form-footer">
+            <p class="helper-text">Enter one prompt per line. All 25 prompts must be unique.</p>
+            <button class="button button-primary" type="submit">Build my game <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="game-screen" class="screen" hidden>
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">FIND THE FIVE</p>
+            <h1>What goes together?</h1>
+          </div>
+          <button id="edit-button" class="button button-quiet" type="button">Edit puzzle</button>
+        </div>
+        <p id="game-instructions" class="game-instructions">Select five prompts that belong together, then submit.</p>
+        <div id="solved-groups" class="solved-groups" aria-live="polite"></div>
+        <div id="tile-grid" class="tile-grid" role="group" aria-label="Puzzle prompts"></div>
+        <div class="game-footer">
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Choose 5 prompts to begin.</p>
+          <div class="game-actions">
+            <span id="selection-count" class="selection-count">0 / 5 selected</span>
+            <button id="submit-button" class="button button-primary" type="button" disabled>Submit</button>
+          </div>
+        </div>
+        <button id="play-again-button" class="button button-quiet play-again" type="button" hidden>Play again</button>
+      </section>
+      <footer class="page-footer">Made for curious minds.</footer>
+    </main>
+  </body>
+</html>
